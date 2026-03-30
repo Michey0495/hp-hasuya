@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kuro: #0A0A12;
+  --color-kuro-light: #14141E;
+  --color-shu: #8B3A3A;
+  --color-shu-light: #A84E4E;
+  --color-kin: #B8956A;
+  --color-kin-light: #D4B88A;
+  --color-shiro: #EDE8E0;
+  --color-fuji: #2A2035;
+  --font-oldmincho: "Zen Old Mincho", serif;
+  --font-noto: "Noto Sans JP", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-noto);
+  background-color: var(--color-kuro);
+  color: var(--color-shiro);
+}
+
+/* Sake ripple animation */
+@keyframes sake-ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.sake-ripple {
+  animation: sake-ripple 3s ease-out infinite;
+}
+
+/* Fade in up */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-600 { animation-delay: 0.6s; }
+.animation-delay-800 { animation-delay: 0.8s; }
+
+/* Lantern glow */
+@keyframes lantern-glow {
+  0%, 100% {
+    opacity: 0.3;
+    filter: brightness(0.9);
+  }
+  50% {
+    opacity: 0.6;
+    filter: brightness(1.2);
+  }
+}
+
+.lantern-glow {
+  animation: lantern-glow 4s ease-in-out infinite;
+}
+
+/* Lotus pattern background */
+.lotus-pattern-bg {
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(184, 149, 106, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(139, 58, 58, 0.02) 0%, transparent 50%);
+}
+
+/* Phone CTA pulse */
+@keyframes cta-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(139, 58, 58, 0.4); }
+  50% { box-shadow: 0 0 0 16px rgba(139, 58, 58, 0); }
+}
+
+.cta-pulse {
+  animation: cta-pulse 2.5s ease-in-out infinite;
+}
+
+/* Steam rise */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translateY(-30px) scaleX(1.4);
+    opacity: 0.06;
+  }
+  100% {
+    transform: translateY(-60px) scaleX(1.8);
+    opacity: 0;
+  }
+}
+
+.steam {
+  animation: steam-rise 3.5s ease-out infinite;
+}
+
+/* Tab active */
+.tab-active {
+  position: relative;
+}
+.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-shu), transparent);
+}
+
+/* Horizontal scroll snap */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-snap-center {
+  scroll-snap-align: center;
+}
+
+/* Sake cup float */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
